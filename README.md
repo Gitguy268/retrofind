@@ -4,9 +4,9 @@
 
 # Retrofind
 
-Private web search on your own Mac, in the style of 1998. Underneath, [SearXNG](https://github.com/searxng/searxng) runs without Docker. On top sits a start page modelled on early Google, in a Windows 98 window made of liquid glass.
+Private web search in the style of 1998. Use it online, or run it on your own Mac. Underneath is [SearXNG](https://github.com/searxng/searxng), without Docker. On top sits a start page modelled on early Google, in a Windows 98 window made of liquid glass.
 
-[Install](#install) · [How it works](#how-it-works) · [Contributing](CONTRIBUTING.md)
+[Search online](https://gitguy268.github.io/retrofind/) · [Install](#install) · [How it works](#how-it-works) · [Contributing](CONTRIBUTING.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey)
@@ -15,9 +15,20 @@ Private web search on your own Mac, in the style of 1998. Underneath, [SearXNG](
 
 </div>
 
-<!-- live-links -->
-**Live:** [gitguy268.github.io/retrofind](https://gitguy268.github.io/retrofind/) · [retrofind.vercel.app](https://retrofind.vercel.app)
-<!-- /live-links -->
+## Use it online
+
+Open [gitguy268.github.io/retrofind](https://gitguy268.github.io/retrofind/) or [retrofind.vercel.app](https://retrofind.vercel.app). Both are the same page and both search through one small Vercel function in Frankfurt.
+
+Retrofind saves nothing there: no database, search log, cookies or analytics. A search travels in the body of a request, so it never shows up in a web address, in Vercel's request log or in your browser history.
+
+| Who | What they see |
+|---|---|
+| Google and Seznam (web), Bing and DuckDuckGo (news) | Your words, coming from Vercel's address |
+| Vercel | Your IP address, and the words while they pass through |
+| GitHub | Your IP address, if you use the github.io page |
+| The site you click | A normal visit, without your search |
+
+Run it on your own Mac if you don't want Vercel in between. The search engines then see your own address.
 
 ## Install with Homebrew
 
@@ -51,7 +62,7 @@ Then run `retrofind`: the first run installs SearXNG and opens <http://127.0.0.1
 
 ## Features
 
-- **Local search.** SearXNG asks several search engines at once and runs on `127.0.0.1`, so no single search company sees your searches.
+- **Local search.** On your Mac, SearXNG asks several search engines at once and runs on `127.0.0.1`, so no single search company sees your searches.
 - **No Docker.** A Python virtual environment, made with `uv`, kept running by two macOS LaunchAgents.
 - **1998 start page.** A wordmark with drop shadow, "I'm Feeling Lucky", and a Web or News choice.
 - **1998 results page.** A blue "Searched the web for…" bar, green URLs, and a "Retroooofind" page strip.
@@ -107,7 +118,8 @@ browser ──► server.py (127.0.0.1:8898) ──► SearXNG (127.0.0.1:8893) 
 
 - `web/` is plain HTML, CSS and JavaScript, with no build step.
 - `server.py` uses only Python's standard library. It serves `web/` and passes exactly three things to SearXNG: the query, the page number and the category. It also strips every result down to its title, link, snippet and engine names.
-- SearXNG is AGPL-3.0. Retrofind does not include or change it: `searxng/install.sh` downloads a pinned version and runs it as a separate program.
+- The hosted copy swaps `server.py` for `api/search.py`, which runs SearXNG inside the function and uses the same filters. It answers only these two sites.
+- SearXNG is AGPL-3.0. Retrofind does not include or change it: `searxng/install.sh` downloads a pinned version and runs it as a separate program. The hosted copy installs the same version, also unchanged.
 
 <details>
 <summary>Limits</summary>
@@ -116,7 +128,8 @@ browser ──► server.py (127.0.0.1:8898) ──► SearXNG (127.0.0.1:8893) 
 - **No image search.** It was left out on purpose: 1998 had none, and the thumbnails would load from third-party servers.
 - **Engines can be blocked.** Some engines block or rate-limit your IP from time to time (Brave and DuckDuckGo did while this was built), so results can come from fewer engines.
 - **Liquid glass is Chromium only.** The bending glass works in Chromium browsers (Brave, Chrome, Edge, Helium). Safari and Firefox get see-through glass that does not bend. "Reduce transparency" in macOS gives solid Win98 grey.
-- **macOS only.** The installer uses LaunchAgents.
+- **The installer is macOS only.** It uses LaunchAgents.
+- **Fewer engines online.** Most engines block Vercel, so the hosted copy asks two per search. If both refuse, you get no results for a few minutes.
 
 </details>
 

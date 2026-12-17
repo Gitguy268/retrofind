@@ -2,10 +2,12 @@
 node_modules/
 test-results/
 .env
-# copied in by the Pages workflow
-site/*.png
-site/favicon.svg
+# the hosted site, put together by vercel.json and the Pages workflow
+public/
+.venv/
 __pycache__/
 .vercel/
 .env.*
 !.env.example
+.vercel
+.env*

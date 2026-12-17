@@ -1,0 +1,12 @@
+[project]
+name = "retrofind-hosted"
+version = "0"
+requires-python = "==3.12.*"
+dependencies = ["searxng"]
+
+[tool.uv.sources]
+searxng = { git = "https://github.com/searxng/searxng", rev = "a9d99003344ac3879ec45c56c661283482a92a39" }
+
+# SearXNG's setup.py imports searx, which needs these at build time.
+[tool.uv.extra-build-dependencies]
+searxng = ["msgspec", "pyyaml", "typing-extensions", "babel", "flask-babel", "flask", "lxml", "python-dateutil", "curl_cffi", "isodate", "markdown-it-py", "valkey", "certifi", "pygments", "jinja2", "whitenoise", "typer"]

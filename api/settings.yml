@@ -1,0 +1,11 @@
+# SearXNG settings for the hosted copy. Most engines block Vercel's addresses; these answer (checked 2026-12-17).
+use_default_settings:
+  engines:
+    keep_only: ["google cse", "seznam", "bing news", "duckduckgo news"]
+general:
+  enable_metrics: false
+search:
+  formats: [json]
+engines:
+  - name: seznam
+    disabled: false
