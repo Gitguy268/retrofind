@@ -1,7 +1,8 @@
 # SearXNG settings for the hosted copy. Most engines block Vercel's addresses; these answer (checked 2026-12-17).
+# DuckDuckGo's engines are left out on purpose: they write a token to SearXNG's cache file for every search.
 use_default_settings:
   engines:
-    keep_only: ["google cse", "seznam", "bing news", "duckduckgo news"]
+    keep_only: ["google cse", "seznam", "bing news"]
 general:
   enable_metrics: false
 search:

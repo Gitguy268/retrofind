@@ -30,7 +30,7 @@ shellcheck start.command searxng/*.sh searxng/*.command
 
 Then try it in a browser: the start page, a search, paging, "I'm Feeling Lucky", and a search with SearXNG stopped (`launchctl bootout gui/$(id -u)/org.retrofind.searxng`), which should show the error box.
 
-The hosted copy uses the same `web/` files. `api/search.py` is its Vercel function and `site/` holds the pages only it has. Deploy a preview with `vercel`, search a few times, then check that `vercel logs` shows no search words.
+The hosted copy uses the same `web/` files. `api/search.py` is its Vercel function and `site/` holds the pages only it has. Deploy a preview with `vercel`, search a few times, then check that `vercel logs` shows no search words. Before adding an engine, check that searching with it adds no rows to the `sxng_cache_*.db` files in the temp folder.
 
 ## Ground rules
 

@@ -19,11 +19,11 @@ Private web search in the style of 1998. Use it online, or run it on your own Ma
 
 Open [gitguy268.github.io/retrofind](https://gitguy268.github.io/retrofind/) or [retrofind.vercel.app](https://retrofind.vercel.app). Both are the same page and both search through one small Vercel function in Frankfurt.
 
-Retrofind saves nothing there: no database, search log, cookies or analytics. A search travels in the body of a request, so it never shows up in a web address, in Vercel's request log or in your browser history.
+Retrofind saves nothing there. A search is not written to disk or to a log, and there are no cookies or analytics. A search travels in the body of a request, so it never shows up in a web address, in Vercel's request log or in your browser history.
 
 | Who | What they see |
 |---|---|
-| Google and Seznam (web), Bing and DuckDuckGo (news) | Your words, coming from Vercel's address |
+| Google and Seznam (web), Bing (news) | Your words, coming from Vercel's address |
 | Vercel | Your IP address, and the words while they pass through |
 | GitHub | Your IP address, if you use the github.io page |
 | The site you click | A normal visit, without your search |
@@ -129,7 +129,7 @@ browser ──► server.py (127.0.0.1:8898) ──► SearXNG (127.0.0.1:8893) 
 - **Engines can be blocked.** Some engines block or rate-limit your IP from time to time (Brave and DuckDuckGo did while this was built), so results can come from fewer engines.
 - **Liquid glass is Chromium only.** The bending glass works in Chromium browsers (Brave, Chrome, Edge, Helium). Safari and Firefox get see-through glass that does not bend. "Reduce transparency" in macOS gives solid Win98 grey.
 - **The installer is macOS only.** It uses LaunchAgents.
-- **Fewer engines online.** Most engines block Vercel, so the hosted copy asks two per search. If both refuse, you get no results for a few minutes.
+- **Fewer engines online.** Most engines block Vercel, so the hosted copy asks Google and Seznam for web results and Bing for news. If they refuse too, you get no results for a few minutes.
 
 </details>
 
