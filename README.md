@@ -98,6 +98,12 @@ sh searxng/uninstall.sh   # stop both and delete everything install.sh made
 
 </details>
 
+### Optional local answers
+
+Start `llama-server -m /path/to/LvW-Answer-Q4_K_M.gguf --host 127.0.0.1 --port 8899 -c 2048`. Run `python3 server.py --answer-port 8899` with SearXNG on 8893. If the usual Retrofind server is already on 8898, add `--port 8900` and open <http://127.0.0.1:8900/>.
+
+The results appear first. LvW-Answer reads up to five titles and snippets on this Mac and links each citation to the source. Check the linked text. The model can make mistakes. Missing evidence and malformed citations display “Not in these results”. Omit the flag for ordinary search without inference.
+
 ## How it works
 
 ```

@@ -42,3 +42,9 @@ These projects inspired parts of the design. Nothing was copied from them.
 - azayrahmad/win98-web (MIT): a Win98 desktop with a taskbar in the browser.
 - xenitV1/liquid-glass-skill (MIT): keep glass on chrome over a detailed
   backdrop, and keep reading text on solid surfaces.
+
+Optional local answers
+----------------------
+LvW-Answer is a separately supplied Qwen3.5 fine-tune (Apache-2.0).
+llama-server (llama.cpp, MIT) is an external program. Neither is bundled.
+The answer formatter is shared with Webia (MIT), by the same author.

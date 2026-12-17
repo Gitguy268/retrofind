@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Lucas Van De Weerd. MIT.
 import { createLiquidGlass } from './vendor/liquid-glass-web/liquid-glass.js';
+import { answerPrompt, citedParts } from './answer.js';
 import { paintDesktop } from './wallpaper.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,6 +21,26 @@ const ink = { R: 'blue', e: 'red', t: 'yellow', r: 'blue', o: 'yellow', f: 'red'
 const letter = (c) => element('span', { className: `logo ${ink[c]}`, textContent: c });
 
 // Results come from server.py, which keeps only http(s) links. Text is never parsed as HTML.
+async function showAnswer(query, results) {
+  const hits = results.filter(r => r.content.trim()).slice(0, 5);
+  if (!hits.length) return;
+  const box = element('p', { className: 'answer', role: 'status', textContent: 'Reading results locally…' });
+  $('notes').prepend(box);
+  try {
+    const response = await fetch('/api/answer', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(answerPrompt(query, hits)),
+    });
+    if (!response.ok) throw new Error();
+    const { answer } = await response.json();
+    box.replaceChildren(element('b', { textContent: 'LvW-Answer · ' }),
+      ...citedParts(answer, hits).map(p => typeof p === 'string' ? p :
+        element('a', { textContent: p.text, title: p.hit.title, href: p.hit.url })));
+  } catch {
+    box.textContent = 'Local answer unavailable. Check that llama-server is running.';
+  }
+}
+
 function renderResults(data, page, seconds) {
   const query = params.get('q');
   $('summary').replaceChildren(
@@ -40,6 +61,7 @@ function renderResults(data, page, seconds) {
     ...[...data.corrections, ...data.suggestions].slice(0, 5).map((s) => element('p', {}, 'Did you mean: ', link(s))),
   ];
   $('notes').replaceChildren(...notes);
+  if (data.localAnswer) showAnswer(query, data.results);
   $('list').replaceChildren(
     ...data.results.map((r) =>
       element(
