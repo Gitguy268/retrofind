@@ -184,6 +184,6 @@ addEventListener('resize', () => paintDesktop($('desktop')));
 windowControls();
 glass();
 for (const node of document.querySelectorAll('[data-on]')) node.hidden = node.dataset.on !== (local ? 'local' : 'hosted');
-if (local) for (const form of document.querySelectorAll('form[action]')) form.method = 'get';
+if (local) for (const form of document.querySelectorAll('.home-form, .top-form')) Object.assign(form, { action: '/search', method: 'get' });
 else hosted();
 if (params.get('q')?.trim()) search();
