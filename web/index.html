@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retrofind</title>
-<meta name="description" content="Retrofind: private web search on your own computer, in the style of 1998.">
+<meta name="description" content="Retrofind: private web search in the style of 1998. It saves nothing you search.">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CyxtfJ+jpSS6qNm/WNUBntESZX9OcnzCWYJFUEMGJDQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://retrofind.vercel.app; form-action 'self'; base-uri 'none'">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="vendor/liquid-glass-web/liquid-glass.css">
 <link rel="stylesheet" href="retrofind.css">
@@ -27,16 +28,16 @@
   <nav class="toolbar" aria-label="Browser">
     <button type="button" id="back">Back</button>
     <button type="button" id="forward">Forward</button>
-    <a class="tool" href="/">Home</a>
+    <a class="tool" href="./">Home</a>
     <label class="address">Address <input id="address" readonly></label>
   </nav>
 
   <div class="page" id="page">
     <main id="home">
       <h1 class="logo" aria-label="Retrofind"><span>R</span><span>e</span><span>t</span><span>r</span><span>o</span><span>f</span><span>i</span><span>n</span><span>d</span><sup>BETA</sup></h1>
-      <form action="/search" class="home-form">
+      <form method="dialog" class="home-form">
         <p>Search the web using Retrofind!</p>
-        <input type="search" name="q" size="40" maxlength="400" aria-label="Search the web" autofocus>
+        <input type="search" name="q" size="40" maxlength="400" autocomplete="off" aria-label="Search the web" autofocus>
         <p class="buttons">
           <button>Retrofind Search</button>
           <button name="lucky" value="1">I'm Feeling Lucky</button>
@@ -47,15 +48,16 @@
           <label><input type="radio" name="categories" value="news"> News</label>
         </fieldset>
       </form>
-      <p class="small">Private metasearch on your own computer, powered by <a href="https://github.com/searxng/searxng">SearXNG</a>.</p>
+      <p class="small" data-on="local">Private metasearch on your own computer, powered by <a href="https://github.com/searxng/searxng">SearXNG</a>.</p>
+      <p class="small" data-on="hosted" hidden>Retrofind saves nothing you search. <a href="about.html">How private is this?</a></p>
       <p class="small">Copyright ©2026 Retrofind. Not affiliated with Google or Microsoft.</p>
     </main>
 
     <main id="results" hidden>
-      <form action="/search" class="top-form">
-        <a href="/" class="logo small-logo" aria-label="Retrofind home"><span>R</span><span>e</span><span>t</span><span>r</span><span>o</span><span>f</span><span>i</span><span>n</span><span>d</span></a>
+      <form method="dialog" class="top-form">
+        <a href="./" class="logo small-logo" aria-label="Retrofind home"><span>R</span><span>e</span><span>t</span><span>r</span><span>o</span><span>f</span><span>i</span><span>n</span><span>d</span></a>
         <span>
-          <input type="search" name="q" id="q" size="31" maxlength="400" aria-label="Search the web">
+          <input type="search" name="q" id="q" size="31" maxlength="400" autocomplete="off" aria-label="Search the web">
           <input type="hidden" name="categories" id="category">
           <button>Retrofind Search</button>
         </span>
@@ -66,11 +68,11 @@
       <nav id="pager" aria-label="Result pages"></nav>
     </main>
   </div>
-  <p class="statusbar"><span id="status">Done</span><span>127.0.0.1 · private</span></p>
+  <p class="statusbar"><span id="status">Done</span><span data-on="local">127.0.0.1 · private</span><span data-on="hosted" hidden>Nothing saved</span></p>
 </div>
 
 <div class="taskbar">
-  <a class="start" href="/"><img src="favicon.svg" alt="" width="16" height="16"> Start</a>
+  <a class="start" href="./"><img src="favicon.svg" alt="" width="16" height="16"> Start</a>
   <button type="button" class="task" id="task" aria-pressed="true"><img src="favicon.svg" alt="" width="16" height="16"> Retrofind</button>
   <time class="clock" id="clock"></time>
 </div>
