@@ -10,8 +10,9 @@ Include what you found, how to reproduce it, and your browser and macOS versions
 
 ## Scope
 
-Retrofind is meant to be reachable only from your own computer. The most useful reports are about:
+The most useful reports are about:
 
+- the hosted copy (`api/search.py`) logging, storing or leaking a search, or answering other websites;
 - `server.py` or SearXNG listening on anything other than `127.0.0.1`;
 - `/api/search` forwarding something other than the query, page and category, or acting as an open proxy;
 - a search result that runs script in the Retrofind page (for example a `javascript:` link);

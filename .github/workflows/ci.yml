@@ -24,8 +24,8 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover tests
       - run: shellcheck start.command searxng/*.sh searxng/*.command
-      - run: cp docs/img/*.png web/favicon.svg site/ # as the Pages workflow does
+      - run: mkdir public && cp -R web/. site/. docs/img/*.png public/ # as the Pages workflow does
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --exclude '^http://127\.0\.0\.1' --exclude '^https://gitguy268\.github\.io/retrofind' --exclude '^https://github\.com/Gitguy268/retrofind/(issues|security)/' README.md NOTICE CONTRIBUTING.md SECURITY.md site/index.html
+          args: --no-progress --exclude '^http://127\.0\.0\.1' --exclude '^https://gitguy268\.github\.io/retrofind' --exclude '^https://github\.com/Gitguy268/retrofind/(issues|security)/' README.md NOTICE CONTRIBUTING.md SECURITY.md public/index.html public/about.html
           fail: true
