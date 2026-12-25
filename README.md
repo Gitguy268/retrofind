@@ -39,7 +39,6 @@ brew install gitguy268/tap/retrofind
 
 Then run `retrofind`: the first run installs SearXNG and opens <http://127.0.0.1:8898/>. Run `retrofind uninstall` before `brew uninstall retrofind`.
 
-<!-- run-steps:start -->
 ## Run it locally, step by step
 
 1. **Install [Homebrew](https://brew.sh)** (macOS), then uv:
@@ -58,7 +57,6 @@ Then run `retrofind`: the first run installs SearXNG and opens <http://127.0.0.1
 3. **Start it** by double-clicking `start.command`. The first run installs SearXNG, which takes a few minutes.
 
 4. **Open <http://127.0.0.1:8898/>** in your browser. Both services start again when you log in; see the uninstall notes below to remove them.
-<!-- run-steps:end -->
 
 ## Features
 
