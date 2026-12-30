@@ -1,7 +1,9 @@
 # Retrofind
 
-> Private web search on your own Mac, in the style of 1998. SearXNG runs natively (no Docker) on 127.0.0.1, behind an early-Google-style start page in a Windows 98 liquid glass window. MIT licence.
+> Private web search in the style of 1998. A hosted copy searches through a Vercel function that saves nothing. The same page also runs on a Mac with SearXNG (no Docker) on 127.0.0.1. MIT licence.
 
-- [Source and README](https://github.com/Gitguy268/retrofind): install with `brew install uv`, clone, double-click start.command; opens http://127.0.0.1:8898/
+- [Search](https://gitguy268.github.io/retrofind/): the hosted copy, also at https://retrofind.vercel.app
+- [About and privacy](https://gitguy268.github.io/retrofind/about.html): what happens to a search and who can see it
+- [Source and README](https://github.com/Gitguy268/retrofind)
 - [Security policy](https://github.com/Gitguy268/retrofind/blob/HEAD/SECURITY.md)
 - [Credits and licences](https://github.com/Gitguy268/retrofind/blob/HEAD/NOTICE)

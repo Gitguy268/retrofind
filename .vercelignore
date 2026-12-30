@@ -1,0 +1,7 @@
+.git
+.github
+.venv
+public
+searxng
+tests
+start.command

@@ -9,12 +9,16 @@ drawings in CSS, SVG and canvas code; no Google or Microsoft artwork, fonts or
 files are included. The pages use fonts already installed on your computer.
 
 -------------------------------------------------------------------------------
-SearXNG (not included)
+SearXNG (not included in this repository)
 -------------------------------------------------------------------------------
 https://github.com/searxng/searxng, AGPL-3.0.
 searxng/install.sh downloads SearXNG at a pinned commit and runs it,
 unmodified, as a separate local program. Retrofind talks to it only over its
 HTTP JSON API. No SearXNG code is copied into this repository.
+
+The hosted copy at retrofind.vercel.app installs the same pinned commit,
+unmodified, and calls it from api/search.py. Its source is SearXNG at the
+commit named in pyproject.toml plus this repository.
 
 -------------------------------------------------------------------------------
 Code used

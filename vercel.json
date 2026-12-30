@@ -1,0 +1,18 @@
+{
+  "buildCommand": "mkdir -p public && cp -R web/. site/. docs/img/*.png public/",
+  "outputDirectory": "public",
+  "regions": ["fra1"],
+  "functions": {
+    "api/search.py": { "maxDuration": 30, "includeFiles": "{server.py,api/settings.yml}" }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
