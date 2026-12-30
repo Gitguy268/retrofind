@@ -44,5 +44,21 @@ class Slim(unittest.TestCase):
         self.assertEqual(out['suggestions'], ['cat'])
 
 
+class LocalAnswer(unittest.TestCase):
+    def test_local_generation(self):
+        from unittest.mock import patch
+        import json
+        from server import local_answer
+        with patch('server.urlopen') as fetch:
+            fetch.return_value.__enter__.return_value.read.return_value = b'{"choices":[{"message":{"content":" Rome. [1] "}}]}'
+            self.assertEqual(local_answer(8899, 'question'), 'Rome. [1]')
+            request = fetch.call_args.args[0]
+            self.assertEqual(request.full_url, 'http://127.0.0.1:8899/v1/chat/completions')
+            self.assertFalse(json.loads(request.data)['chat_template_kwargs']['enable_thinking'])
+            fetch.return_value.__enter__.return_value.read.return_value = b'{"choices":[{"message":{"content":null}}]}'
+            with self.assertRaises(ValueError):
+                local_answer(8899, 'question')
+
+
 if __name__ == '__main__':
     unittest.main()
